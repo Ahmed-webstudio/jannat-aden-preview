@@ -489,6 +489,19 @@ body.dock-on .toast{bottom:calc(102px + env(safe-area-inset-bottom))}
 textarea.field{resize:none}
 @media(max-width:380px){.menu-view .item{grid-template-columns:68px minmax(0,1fr);padding:8px}.menu-view .thumb{width:68px;min-height:106px}.menu-view .head-hours{display:block;font-size:11.5px;max-width:124px}.menu-view .add{min-width:78px}}
 @media(max-width:340px){.menu-view .item{grid-template-columns:62px minmax(0,1fr)}.menu-view .thumb{width:62px}.menu-view .add{min-width:72px;padding:0 10px}.line-total{display:none}}
+
+/* Menu final visual-QA fixes 2026-12-27: hours line, wrapped sizes, no floating overlaps, solid review footer */
+.menu-view .head-row{grid-template-columns:44px minmax(0,1fr);column-gap:11px;row-gap:2px}
+.menu-view .head-hours{grid-column:2;max-width:none;margin-top:1px;text-align:right;white-space:nowrap;font-size:12px;line-height:1.5;color:#f3d894}
+.menu-view .head-hours span{display:inline}
+.menu-view .head-hours span+span:before{content:" · "}
+.size-pills{flex-wrap:wrap;overflow:visible;gap:6px;padding-bottom:0;-webkit-mask-image:none;mask-image:none}
+.size-pill{min-height:40px;padding:3px 10px;font-size:13px;gap:5px}
+body.dock-on .to-top,body.dock-on .to-top.show{opacity:0!important;pointer-events:none!important;transform:translateY(8px)}
+.sheet{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+.sheet-foot{background:#032825;background-image:none;margin-bottom:calc(-34px - env(safe-area-inset-bottom));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+@media(max-width:380px){.menu-view .head-hours{display:block;font-size:11.5px;max-width:none}.size-pill{padding-inline:9px;font-size:12.5px}}
+@media(max-width:340px){.menu-view .head p{font-size:12px}.menu-view .head-hours{font-size:11px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
