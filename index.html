@@ -297,6 +297,10 @@ html,body{background:#032f2d}
 .hanging-arch .logo-wrap{top:20px}
 @media(max-height:700px){.hanging-arch .logo-wrap{top:16px}}
 @media(max-height:620px){.hanging-arch .logo-wrap{top:13px}}
+/* Ahmed logo halo 2026-12-27: soft dark halo behind logo inside arch */
+.hanging-arch .logo-wrap{isolation:isolate}
+.hanging-arch .logo-wrap:before{content:"";display:block;position:absolute;inset:-16% -42% -10%;background:radial-gradient(ellipse at 50% 46%,rgba(2,31,29,.62) 0%,rgba(2,31,29,.44) 42%,rgba(2,31,29,.16) 66%,rgba(2,31,29,0) 78%);filter:blur(7px);z-index:-1;pointer-events:none}
+.hanging-arch .logo-wrap img{filter:saturate(1.12) contrast(1.05) drop-shadow(0 3px 8px rgba(0,0,0,.38))}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
