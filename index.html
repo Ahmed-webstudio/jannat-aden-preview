@@ -1751,7 +1751,7 @@ body.dock-on #menu{padding-bottom:108px!important}
 <main id="mItems" class="m-main"></main>
 <footer class="m-foot">جنات عدن — النجف، شارع الاشتراكي، مجاور مطعم مادو</footer>
 </section>
-<div id="mCartWrap" class="m-wrap" onclick="if(event.target===this)mCloseCart()"><div class="m-sheet" role="dialog" aria-label="سلة الطلب"><div class="m-handle"></div><button class="m-close" onclick="mCloseCart()" aria-label="إغلاق">✕</button><h3>طلبك</h3>
+<div id="mCartWrap" class="m-wrap" onclick="if(event.target===this)mCloseCart()"><div class="m-sheet" role="dialog" aria-label="طلباتي"><div class="m-handle"></div><button class="m-close" onclick="mCloseCart()" aria-label="إغلاق">✕</button><h3>طلباتي</h3>
 <div class="m-fulfill"><button id="mFulDelivery" onclick="mSetFulfill('delivery')">توصيل</button><button id="mFulPickup" onclick="mSetFulfill('pickup')">استلام من المطعم</button></div>
 <input id="mName" class="m-field" placeholder="الاسم" autocomplete="name"><p id="mNameErr" class="m-err">اكتب الاسم حتى نكمل الطلب</p>
 <div id="mDeliveryFields"><input id="mPhone" class="m-field" placeholder="رقم الهاتف" inputmode="tel" autocomplete="tel"><p id="mPhoneErr" class="m-err">اكتب رقم هاتف صحيح</p>
@@ -1894,8 +1894,8 @@ body.dock-on .jd-top{bottom:calc(168px + env(safe-area-inset-bottom))}
 </style>
 <nav class="jd-dock" aria-label="قوائم المنيو">
 <button onclick="jdOpen('jdSections')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>الأقسام</button>
-<button onclick="jdCart()"><span class="jd-badge" id="jdBadge"></span><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>السلة<span class="jd-total" id="jdTotal"></span></button>
-<button onclick="jdOpen('jdAbout')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg>عن مطعمنا</button>
+<button onclick="jdCart()"><span class="jd-badge" id="jdBadge"></span><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>طلباتي<span class="jd-total" id="jdTotal"></span></button>
+<button onclick="jdOpen('jdAbout')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg>عنا</button>
 </nav>
 <button class="jd-top" id="jdTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="رجوع للأعلى"><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></svg></button>
 <div class="jd-wrap" id="jdSections" onclick="if(event.target===this)jdClose('jdSections')"><div class="jd-sheet" role="dialog" aria-label="أقسام المنيو"><div class="jd-handle"></div><h3>الأقسام</h3><div class="jd-sect-grid">
@@ -1906,7 +1906,7 @@ body.dock-on .jd-top{bottom:calc(168px + env(safe-area-inset-bottom))}
 <button class="jd-sect" onclick="jdGo('meat')"><span class="jd-sname">اللحم<small>كبسة ومضغوط وبرم</small></span><span class="jd-arrow">‹</span></button>
 <button class="jd-sect" onclick="jdGo('fish')"><span class="jd-sname">السمك<small>مندي ومطبك</small></span><span class="jd-arrow">‹</span></button>
 </div></div></div>
-<div class="jd-wrap" id="jdAbout" onclick="if(event.target===this)jdClose('jdAbout')"><div class="jd-sheet jd-about" role="dialog" aria-label="عن مطعمنا"><div class="jd-handle"></div>
+<div class="jd-wrap" id="jdAbout" onclick="if(event.target===this)jdClose('jdAbout')"><div class="jd-sheet jd-about" role="dialog" aria-label="عنا"><div class="jd-handle"></div>
 <img class="jd-logo" id="jdLogo" width="132" height="132" style="width:132px;height:132px;object-fit:contain"  alt="شعار جنات عدن">
 <div class="jd-info">
 <p><svg viewBox="0 0 24 24"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>النجف — شارع الاشتراكي، مجاور مطعم مادو</p>
