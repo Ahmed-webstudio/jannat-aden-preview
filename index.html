@@ -1615,7 +1615,35 @@ textarea.field{padding-top:11px}
 .m-detail-row{margin-top:20px;gap:12px}
 .m-confirm{flex:1;justify-content:center;background:#063b39;border-radius:999px;padding:15px 18px}
 .m-crow img{border-radius:50%;object-fit:contain;background:#e9efec}
-</style></head><body>
+</style><style>
+/* Home palette + motion 2026-12-27 */
+#menu{background:#fffaf0!important}
+.m-head{background:rgba(255,250,240,.97)!important;box-shadow:0 1px 0 #eadfc8!important}
+.m-title h2,.m-sect,.m-name{color:#17302e!important}
+.m-back{background:#fff!important;border-color:#eadfc8!important;color:#063b39!important}
+.m-search input{background:#fff!important;border:1px solid #eadfc8!important;color:#17302e!important}
+.m-sicon{color:#9a6b1e!important}
+.m-tab{background:#fff!important;border-color:#eadfc8!important;color:#5c6b62!important;transition:all .25s ease}
+.m-tab.on,.m-tab.active{background:#063b39!important;color:#f0d79a!important;border-color:#063b39!important}
+.m-item{border-bottom-color:#eadfc8!important;animation:mIn .45s ease both}
+.m-photo{border-radius:50%!important;overflow:hidden!important;background:#efe0c2!important;box-shadow:0 0 0 2px #e8c87a,0 6px 14px rgba(6,59,57,.18)!important}
+.m-photo img{border-radius:50%!important;object-fit:cover!important;width:100%!important;height:100%!important}
+.m-size{color:#7a8478!important}
+.m-pill{border-color:#d9c9a3!important;color:#17302e!important;transition:all .2s ease}
+.m-pill.on,.m-pill.active{background:#063b39!important;color:#f0d79a!important;border-color:#063b39!important;transform:scale(1.04)}
+.m-price,.m-detail-price,.m-cprice{color:#9a6b1e!important}
+.m-add,.m-qty{background:#063b39!important;color:#f0d79a!important;transition:transform .15s ease}
+.m-add:active,.m-pill:active,.m-tab:active{transform:scale(.92)}
+.m-foot{background:none!important;color:#8a927f!important;font-size:12.5px!important;padding:18px 16px 26px!important;margin:10px auto 0!important;line-height:1.6!important}
+.m-sheet{background:#fffaf0!important}
+.m-dock{background:#063b39!important}
+.m-dock.pulse{animation:mPulse .45s ease}
+.m-wrap{transition:opacity .25s ease}
+.m-sheet{transition:transform .32s cubic-bezier(.22,1,.36,1)}
+@keyframes mIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes mPulse{40%{transform:scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.m-item,.m-dock.pulse{animation:none!important}.m-tab,.m-pill,.m-add,.m-sheet{transition:none!important}}
+</style><style>#menu main,#menu .m-main{background:#fffaf0!important}.m-dock button{background:#e8c87a!important;color:#17302e!important}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
@@ -1654,7 +1682,7 @@ textarea.field{padding-top:11px}
 <nav id="mTabs" class="m-tabs" aria-label="أقسام المنيو"></nav>
 </header>
 <main id="mItems" class="m-main"></main>
-<footer class="m-foot">جنات عدن — النجف، شارع الاشتراكي، مجاور مطعم مادو · <a href="tel:+9647889224445" dir="ltr">0788 922 4445</a></footer>
+<footer class="m-foot">جنات عدن — النجف، شارع الاشتراكي، مجاور مطعم مادو</footer>
 </section>
 <div id="mDock" class="m-dock"><div class="m-sum"><span id="mDockCount"></span><small id="mDockTotal"></small></div><button onclick="mOpenCart()">مراجعة الطلب</button></div>
 <div id="mCartWrap" class="m-wrap" onclick="if(event.target===this)mCloseCart()"><div class="m-sheet" role="dialog" aria-label="سلة الطلب"><div class="m-handle"></div><button class="m-close" onclick="mCloseCart()" aria-label="إغلاق">✕</button><h3>طلبك</h3><div id="mCartRows"></div>
