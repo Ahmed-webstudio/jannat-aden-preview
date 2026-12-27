@@ -1787,14 +1787,14 @@ function cardsOf(list){const seen=new Set();return list.filter(x=>{const k=group
 function mRenderTabs(){const q=norm($('mSearch').value),active=(cat==='all'&&!q)?spyCat:cat;$('mTabs').innerHTML=CATS.map(([id,label])=>`<button class="m-tab ${active===id?'on':''}" data-cat="${id}" onclick="mSetCat('${id}')" aria-pressed="${active===id}">${label}</button>`).join('')}
 function mSetCat(id){cat=id;if(id!=='all')spyCat=id;mRender();if(id==='all')requestAnimationFrame(()=>mSpy(true));else mCenterTab()}
 function mCenterTab(){requestAnimationFrame(()=>{const c=$('mTabs'),on=c.querySelector('.m-tab.on');if(!on)return;const cr=c.getBoundingClientRect(),orr=on.getBoundingClientRect(),d=(orr.left+orr.width/2)-(cr.left+cr.width/2);if(Math.abs(d)>2)c.scrollBy({left:d,behavior:reduced?'auto':'smooth'})})}
-function mRender(){mRenderTabs();const q=norm($('mSearch').value);$('mClear').classList.toggle('show',!!q);
+function mRender(){mRenderTabs();const q=norm($('mSearch').value);$('mClear').classList.toggle('show',!!q);$('menu').classList.toggle('searching',!!q);
 if(q){const list=cardsOf(ITEMS.filter(x=>norm(x.name+' '+x.size).includes(q)||q.split(' ').every(w=>norm(x.name+' '+x.size).includes(w))));
-$('mItems').innerHTML=list.length?list.map(itemHTML).join(''):`<div class="m-empty">ما لقينا هذا الطبق بالمنيو.</div>`}
+$('mItems').innerHTML=list.length?`<p class="m-results" role="status">نتائج البحث · ${dishWord(list.length)}</p>`+list.map(itemHTML).join(''):`<div class="m-empty m-noresults"><p>ما لقينا هذا الطبق بالمنيو</p><button type="button" onclick="mClearSearch()">عرض المنيو كامل</button></div>`}
 else if(cat==='all'){$('mItems').innerHTML=SECTIONS.map(([id,t,f])=>`<h3 class="m-sect" data-spy="${id}">${t}</h3>`+cardsOf(ITEMS.filter(f)).map(itemHTML).join('')).join('')}
 else{const sec=SECTIONS.find(x=>x[0]===cat);const list=sec?cardsOf(ITEMS.filter(sec[2])):cardsOf(ITEMS.filter(x=>x.cats.includes(cat)));
 $('mItems').innerHTML=list.map(itemHTML).join('')}
 mRenderDock()}
-function mClearSearch(){$('mSearch').value='';cat='all';mRender();$('mSearch').focus()}
+function mClearSearch(){$('mSearch').value='';cat='all';spyCat='all';mRender();window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});requestAnimationFrame(()=>{mSpy(true);mCenterTab()});$('mSearch').focus()}
 function mPickSize(id){const x=ITEMS.find(v=>v.id===id);sel[groupKey(x)]=id;const a=document.querySelector(`.m-item[data-key="${groupKey(x)}"]`);if(a){const t=document.createElement('template');t.innerHTML=itemHTML(x);a.replaceWith(t.content.firstElementChild)}else mRender()}
 function totals(){let count=0,total=0;for(const x of ITEMS){const q=cart[x.id]||0;count+=q;total+=q*x.price}return{count,total}}
 function dishWord(n){return n===1?'طبق واحد':n===2?'طبقان':n>=3&&n<=10?n+' أطباق':n+' طبقًا'}
@@ -2194,4 +2194,11 @@ mFly=function(img,rect){
 #menu main,#menu .m-main,#menu footer{background:transparent!important;position:relative;z-index:1}
 @keyframes jdPatternDrift{from{transform:translate3d(0,-18px,0)}to{transform:translate3d(0,18px,0)}}
 @media (prefers-reduced-motion:reduce){#menu.active::before{animation:none}}
-</style><style>.jd-dock{z-index:60!important;pointer-events:auto!important}.jd-dock button{pointer-events:auto!important;touch-action:manipulation}</style></body></html>
+</style><style>.jd-dock{z-index:60!important;pointer-events:auto!important}.jd-dock button{pointer-events:auto!important;touch-action:manipulation}</style><style>/* Search state 2026-12-27 Ahmed */
+#menu.searching .m-tabs{display:none!important}
+#menu.searching .m-foot{display:none!important}
+.m-results{max-width:760px;margin:14px auto 2px;padding:0 16px;font-size:13.5px;font-weight:700;color:#8a6d2f;text-align:right}
+.m-noresults{padding:44px 16px!important;text-align:center}
+.m-noresults p{margin:0 0 14px;color:#6b7a72;font-weight:700;font-size:15.5px}
+.m-noresults button{border:0;border-radius:999px;background:#063b39;color:#f0d79a;font:inherit;font-weight:800;font-size:14.5px;padding:11px 26px;cursor:pointer}
+</style></body></html>
