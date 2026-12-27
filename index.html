@@ -1922,7 +1922,7 @@ function jdCart(){if(typeof mOpenCart==='function')mOpenCart()}
 function jdTop(){const open=document.querySelector('.jd-wrap.open,.m-wrap.open');document.getElementById('jdTop').classList.toggle('show',document.body.classList.contains('menu-on')&&window.scrollY>600&&!open)}
 addEventListener('scroll',jdTop,{passive:true});
 (function(){const lg=document.querySelector('.logo-wrap img');if(lg)document.getElementById('jdLogo').src=lg.src;
-jdTop())();
+jdTop()})();
 </script>
 
 <style>
@@ -2194,4 +2194,4 @@ mFly=function(img,rect){
 #menu main,#menu .m-main,#menu footer{background:transparent!important;position:relative;z-index:1}
 @keyframes jdPatternDrift{from{transform:translate3d(0,-18px,0)}to{transform:translate3d(0,18px,0)}}
 @media (prefers-reduced-motion:reduce){#menu.active::before{animation:none}}
-</style></body></html>
+</style><style>.jd-dock{z-index:60!important;pointer-events:auto!important}.jd-dock button{pointer-events:auto!important;touch-action:manipulation}</style></body></html>
