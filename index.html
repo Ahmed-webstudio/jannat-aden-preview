@@ -2215,4 +2215,7 @@ body.sheet-open #jdTop,body:has(.m-wrap.open,.jd-wrap.open) #jdTop{opacity:0!imp
 function sync(){document.body.classList.toggle('sheet-open',!!document.querySelector('.m-wrap.open,.jd-wrap.open'))}
 new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});sync()})();</script><style>/* Pattern visibility boost 2026-12-27 Ahmed: background not visible */
 #menu.active::before{opacity:.5!important;filter:none;background-size:360px auto!important}
+</style><style>/* Pattern calm + full page 2026-12-27 Ahmed */
+#menu.active::before{opacity:.28!important}
+#menu .m-head{background:rgba(255,250,240,.22)!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 </style></body></html>
