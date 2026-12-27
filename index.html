@@ -1671,7 +1671,7 @@ textarea.field{padding-top:11px}
 .m-dock.pulse{animation:mPulse .45s ease}
 .m-wrap{transition:opacity .25s ease}
 .m-sheet{transition:transform .32s cubic-bezier(.22,1,.36,1)}
-@keyframes mIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes mIn{from{opacity:0}to{opacity:1}}
 @keyframes mPulse{40%{transform:scale(1.03)}}
 @media(prefers-reduced-motion:reduce){.m-item,.m-dock.pulse{animation:none!important}.m-tab,.m-pill,.m-add,.m-sheet{transition:none!important}}
 </style><style>#menu main,#menu .m-main{background:#fffaf0!important}.m-dock button{background:#e8c87a!important;color:#17302e!important}</style><style>/* Type scale + clean bottom 2026-12-27 Ahmed */
@@ -1787,14 +1787,14 @@ const size=g.length>1?`<div class="m-pills">${g.map(o=>`<button type="button" cl
 return `<article class="m-item" data-key="${groupKey(x)}"><button type="button" class="m-photo" onclick="mOpenDetail('${groupKey(x)}')" aria-label="تفاصيل ${v.name}"><img src="${IMGS[v.img]}" alt="${v.name}" loading="lazy" decoding="async"></button><div class="m-meta"><button type="button" class="m-name" onclick="mOpenDetail('${groupKey(x)}')">${v.name}</button>${size}<div class="m-pricerow"><div class="m-buy">${buyHTML(v)}</div><div class="m-price">${v.price.toLocaleString('en')} <small>دينار</small></div></div></div></article>`}
 function cardsOf(list){const seen=new Set();return list.filter(x=>{const k=groupKey(x);if(seen.has(k))return false;seen.add(k);return true})}
 function mRenderTabs(){const q=norm($('mSearch').value),active=(cat==='all'&&!q)?spyCat:cat;$('mTabs').innerHTML=CATS.map(([id,label])=>`<button class="m-tab ${active===id?'on':''}" data-cat="${id}" onclick="mSetCat('${id}')" aria-pressed="${active===id}">${label}</button>`).join('')}
-function mSetCat(id){cat=id;if(id!=='all')spyCat=id;mRender();if(id==='all')requestAnimationFrame(()=>mSpy(true));else mCenterTab()}
+function mSetCat(id){cat=id;spyCat=id;mRender();window.scrollTo(0,0);mCenterTab();if(id==='all')requestAnimationFrame(()=>mSpy(true))}
 function mCenterTab(){requestAnimationFrame(()=>{const c=$('mTabs'),on=c.querySelector('.m-tab.on');if(!on)return;const cr=c.getBoundingClientRect(),orr=on.getBoundingClientRect(),d=(orr.left+orr.width/2)-(cr.left+cr.width/2);if(Math.abs(d)>2)c.scrollBy({left:d,behavior:reduced?'auto':'smooth'})})}
 function mRender(){mRenderTabs();const q=norm($('mSearch').value);$('mClear').classList.toggle('show',!!q);$('menu').classList.toggle('searching',!!q);
 if(q){const list=cardsOf(ITEMS.filter(x=>norm(x.name+' '+x.size).includes(q)||q.split(' ').every(w=>norm(x.name+' '+x.size).includes(w))));
 $('mItems').innerHTML=list.length?`<p class="m-results" role="status">نتائج البحث · ${dishWord(list.length)}</p>`+list.map(itemHTML).join(''):`<div class="m-empty m-noresults"><p>ما لقينا هذا الطبق بالمنيو</p><button type="button" onclick="mClearSearch()">عرض المنيو كامل</button></div>`}
 else if(cat==='all'){$('mItems').innerHTML=SECTIONS.map(([id,t,f])=>`<h3 class="m-sect" data-spy="${id}">${t}</h3>`+cardsOf(ITEMS.filter(f)).map(itemHTML).join('')).join('')}
 else{const sec=SECTIONS.find(x=>x[0]===cat);const list=sec?cardsOf(ITEMS.filter(sec[2])):cardsOf(ITEMS.filter(x=>x.cats.includes(cat)));
-$('mItems').innerHTML=list.map(itemHTML).join('')}
+$('mItems').innerHTML=(sec?`<h3 class="m-sect" data-spy="${sec[0]}">${sec[1]}</h3>`:'')+list.map(itemHTML).join('')}
 mRenderDock()}
 function mClearSearch(){$('mSearch').value='';cat='all';spyCat='all';mRender();window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});requestAnimationFrame(()=>{mSpy(true);mCenterTab()});$('mSearch').focus()}
 function mPickSize(id){const x=ITEMS.find(v=>v.id===id);sel[groupKey(x)]=id;const a=document.querySelector(`.m-item[data-key="${groupKey(x)}"]`);if(a){const t=document.createElement('template');t.innerHTML=itemHTML(x);a.replaceWith(t.content.firstElementChild)}else mRender()}
@@ -1808,7 +1808,7 @@ function mChangeQty(id,d,el){const x=ITEMS.find(v=>v.id===id);const card=el?el.c
 cart[id]=Math.min(99,Math.max(0,(cart[id]||0)+d));if(!cart[id])delete cart[id];saveCart();
 const a=document.querySelector(`.m-item[data-key="${groupKey(x)}"]`);if(a){const t=document.createElement('template');t.innerHTML=itemHTML(x);a.replaceWith(t.content.firstElementChild)}
 mRenderDock();if(d>0){mFly(img,fr);mToast('انضاف للسلة')}if($('mCartWrap').classList.contains('open'))mRenderCart()}
-function mSpy(force){if(!$('menu').classList.contains('active')||cat!=='all'||$('mSearch').value.trim())return;const heads=[...document.querySelectorAll('[data-spy]')];if(!heads.length)return;let cur=heads[0].dataset.spy;const line=175;for(const h of heads){if(h.getBoundingClientRect().top<=line)cur=h.dataset.spy}
+function mSpy(force){if(!$('menu').classList.contains('active')||cat!=='all'||$('mSearch').value.trim())return;const heads=[...document.querySelectorAll('[data-spy]')];if(!heads.length)return;let cur='all';const line=185;for(const h of heads){if(h.getBoundingClientRect().top<=line)cur=h.dataset.spy}
 if(document.documentElement.scrollHeight-window.scrollY-window.innerHeight<60)cur=heads[heads.length-1].dataset.spy;
 if(cur!==spyCat||force){spyCat=cur;mRenderTabs();mCenterTab()}}
 let spyTick=false;addEventListener('scroll',()=>{if($('menu').classList.contains('active')&&cat==='all'&&!$('mSearch').value.trim()&&!spyTick){spyTick=true;requestAnimationFrame(()=>{spyTick=false;mSpy()})}},{passive:true});
@@ -1919,7 +1919,7 @@ body.dock-on .jd-top{bottom:calc(168px + env(safe-area-inset-bottom))}
 <script>
 function jdOpen(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';jdTop()}
 function jdClose(id){document.getElementById(id).classList.remove('open');document.body.style.overflow='';jdTop()}
-function jdGo(id){jdClose('jdSections');if(typeof mSetCat==='function')mSetCat(id);requestAnimationFrame(()=>{const h=document.querySelector('[data-spy="'+id+'"]');if(h&&id!=='all')window.scrollTo({top:h.getBoundingClientRect().top+window.scrollY-170,behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'})})}
+function jdGo(id){jdClose('jdSections');if(typeof mSetCat==='function')mSetCat(id);requestAnimationFrame(()=>window.scrollTo(0,0))}
 function jdCart(){if(typeof mOpenCart==='function')mOpenCart()}
 function jdTop(){const open=document.querySelector('.jd-wrap.open,.m-wrap.open');document.getElementById('jdTop').classList.toggle('show',document.body.classList.contains('menu-on')&&window.scrollY>600&&!open)}
 addEventListener('scroll',jdTop,{passive:true});
