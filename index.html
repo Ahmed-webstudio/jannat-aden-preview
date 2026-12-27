@@ -734,6 +734,19 @@ button.dock-icon:active{transform:scale(.94)}
 @media(max-width:380px){.menu-view .head h2{font-size:24px}.menu-view .section-title{font-size:21px;margin-top:24px}.menu-view .item{grid-template-columns:98px minmax(0,1fr);column-gap:13px;padding:12px}.thumb-btn,.menu-view .thumb{width:98px;height:98px}.menu-view .name{font-size:18px}.menu-view .price{font-size:16px}.menu-view .search{font-size:15px}.menu-view .chip{font-size:14px;padding:0 15px}}
 @media(max-width:340px){.menu-view .item{grid-template-columns:88px minmax(0,1fr);column-gap:11px;padding:11px}.thumb-btn,.menu-view .thumb{width:88px;height:88px}.menu-view .name{font-size:17px}.dock .sum{font-size:13.5px}.dock #reviewBtn{padding:0 14px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.view.active,.menu-view .item,.sheet,.detail-sheet,.sheet-wrap.open,.detail-wrap.open{animation:none!important}.thumb-btn,.menu-view .chip,.menu-view .add,.size-pill,.fulfill button,.wa,.detail-add{transition:none!important}}
+
+/* cart simplify */
+.sheet h3{font-size:22px}
+.sheet .cart-row{grid-template-columns:52px minmax(0,1fr) auto auto;gap:10px;padding:10px 0}
+.cart-thumb{width:52px;height:52px}
+.sheet .cart-tools{grid-column:auto}
+.sheet .mini-qty button{width:38px;height:38px}
+.fulfill{margin:14px 0 0}
+.field-label{margin:12px 2px 6px}
+.sheet-foot .clear-data{margin:0 auto 4px;min-height:32px;border:0;color:rgba(255,180,166,.75);font-size:12.5px;padding:0 8px}
+.sheet .total{padding:8px 0 2px}
+.sheet .note{margin:2px 0 0;text-align:right}
+.wa{margin-top:10px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
@@ -777,17 +790,17 @@ button.dock-icon:active{transform:scale(.94)}
 <div id="sheetWrap" class="sheet-wrap" onclick="if(event.target===this)closeCart()"><section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="sheet-head"><div id="handle" class="handle" aria-hidden="true"></div><button class="close" onclick="closeCart()" aria-label="إغلاق"><svg class="icon"><use href="#i-x"/></svg></button><h3 id="cartTitle">مراجعة الطلب</h3></div><div id="cartRows"></div>
 <div class="fulfill" role="group" aria-label="طريقة الاستلام"><button type="button" id="fulDelivery" onclick="setFulfill('delivery')">توصيل</button><button type="button" id="fulPickup" onclick="setFulfill('pickup')">استلام من المطعم</button></div>
 <label class="field-label" for="custName">الاسم <span class="req">*</span></label>
-<input id="custName" class="field" placeholder="مثال: أحمد" autocomplete="name" aria-describedby="nameError"><p id="nameError" class="error">اكتب الاسم حتى نجهز الطلب.</p>
+<input id="custName" class="field" placeholder="اسمك" autocomplete="name" aria-describedby="nameError"><p id="nameError" class="error">اكتب الاسم.</p>
 <div id="deliveryFields">
 <label class="field-label" for="custPhone">رقم الهاتف <span class="req">*</span></label>
-<input id="custPhone" class="field" placeholder="07xx xxx xxxx" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:right" aria-describedby="phoneError"><p id="phoneError" class="error">اكتب رقم هاتف صحيح حتى يوصل الطلب.</p>
+<input id="custPhone" class="field" placeholder="07xx xxx xxxx" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:right" aria-describedby="phoneError"><p id="phoneError" class="error">اكتب رقمًا صحيحًا.</p>
 <label class="field-label" for="custArea">المنطقة <span class="req">*</span></label>
-<input id="custArea" class="field" placeholder="مثال: حي الأمير" aria-describedby="areaError"><p id="areaError" class="error">اكتب المنطقة.</p>
-<label class="field-label" for="custAddress">العنوان بالتفصيل <span class="req">*</span></label>
-<input id="custAddress" class="field" placeholder="أقرب نقطة دالة" aria-describedby="addressError"><p id="addressError" class="error">اكتب العنوان بالتفصيل.</p>
-<div class="location-row"><button type="button" class="location-btn" id="locBtn" onclick="shareLocation()">مشاركة موقعي (اختياري)</button><span class="location-status" id="locStatus" aria-live="polite"></span></div></div>
-<label class="field-label" for="custNotes">ملاحظات (اختياري)</label>
-<textarea id="custNotes" class="field" rows="2" placeholder="أي شيء تحب نعرفه عن طلبك؟"></textarea><div class="sheet-foot"><button type="button" class="clear-data" onclick="clearCustomerData()">مسح بياناتي من هذا الجهاز</button><div class="fee-row" id="feeRow"><span>أجرة التوصيل</span><span>تُؤكد عبر واتساب</span></div><div class="total"><span id="totalLabel">المجموع قبل التوصيل</span><span id="cartTotal">0 دينار</span></div><p class="note" id="deliveryNote">المجموع النهائي يبين بعد تأكيد أجرة التوصيل عبر واتساب.</p><button class="wa" onclick="sendWhatsApp()"><svg class="icon wa-icon" aria-hidden="true"><use href="#i-chat"/></svg>إرسال الطلب واتساب</button></div></section></div>
+<input id="custArea" class="field" placeholder="حي الأمير مثلًا" aria-describedby="areaError"><p id="areaError" class="error">اكتب المنطقة.</p>
+<label class="field-label" for="custAddress">العنوان <span class="req">*</span></label>
+<input id="custAddress" class="field" placeholder="أقرب نقطة دالة" aria-describedby="addressError"><p id="addressError" class="error">اكتب العنوان.</p>
+<div class="location-row"><button type="button" class="location-btn" id="locBtn" onclick="shareLocation()">شارك موقعي</button><span class="location-status" id="locStatus" aria-live="polite"></span></div></div>
+<label class="field-label" for="custNotes">ملاحظة</label>
+<textarea id="custNotes" class="field" rows="1" placeholder="اختياري"></textarea><div class="sheet-foot"><button type="button" class="clear-data" onclick="clearCustomerData()">مسح بياناتي</button><div class="total"><span id="totalLabel">المجموع قبل التوصيل</span><span id="cartTotal">0 دينار</span></div><p class="note" id="deliveryNote">أجرة التوصيل تُؤكد عبر واتساب.</p><button class="wa" onclick="sendWhatsApp()"><svg class="icon wa-icon" aria-hidden="true"><use href="#i-chat"/></svg>إرسال الطلب واتساب</button></div></section></div>
 <div id="detailWrap" class="detail-wrap" onclick="if(event.target===this)closeDetail()"><section class="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="detail-head"><div id="detailHandle" class="handle" aria-hidden="true"></div><button class="close" onclick="closeDetail()" aria-label="إغلاق التفاصيل"><svg class="icon"><use href="#i-x"/></svg></button></div><div id="detailBody"></div></section></div>
 <div id="toast" class="toast" role="status" aria-live="polite"><svg class="icon"><use href="#i-check"/></svg><span id="toastText"></span></div>
 
@@ -837,11 +850,11 @@ $('search').addEventListener('input',()=>{if($('search').value.trim()&&cat!=='al
 function updateSpy(force=false){if(!$('menu').classList.contains('active')||cat!=='all'||$('search').value.trim())return;const heads=[...document.querySelectorAll('[data-spy]')];let cur=heads.length?heads[0].dataset.spy:'all';const headEl=document.querySelector('.menu-view .head'),line=(headEl?headEl.getBoundingClientRect().bottom:150)+28;for(const h of heads){if(h.getBoundingClientRect().top<=line)cur=h.dataset.spy}const docH=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);if(heads.length&&window.scrollY+window.innerHeight>=docH-90)cur=heads[heads.length-1].dataset.spy;if(force||cur!==spyCat){spyCat=cur;renderChips();centerChip()}}
 let spyTick=false;addEventListener('scroll',()=>{const on=$('menu').classList.contains('active');$('toTop').classList.toggle('show',window.scrollY>650&&on&&!sheetOpen&&!detailOpen);document.querySelector('.menu-view .head').classList.toggle('compact',on&&window.scrollY>110);if(on&&cat==='all'&&!$('search').value.trim()&&!spyTick){spyTick=true;requestAnimationFrame(()=>{spyTick=false;updateSpy()})}},{passive:true});
 function setFulfill(f){fulfill=f;localStorage.setItem('jannat-fulfill',f);renderCart()}
-function renderCart(){const rows=ITEMS.filter(x=>cart[x.id]);$('cartRows').innerHTML=rows.length?rows.map(x=>`<div class="cart-row"><img class="cart-thumb img-${x.img}" src="${IMGS[x.img]}" alt=""><div><div class="cart-name">${x.name}${x.size?' — '+x.size:''}</div><div class="cart-unit">${fmt(x.price)} للطبق</div></div><span class="line-price">${fmt(x.price*cart[x.id])}</span><div class="cart-tools"><div class="mini-qty"><button onclick="changeQty('${x.id}',1,this)" aria-label="زيادة ${x.name}">${icon('i-plus')}</button><b>${cart[x.id]}</b><button onclick="changeQty('${x.id}',-1,this)" aria-label="نقصان ${x.name}">${icon('i-minus')}</button></div><button class="remove" onclick="removeItem('${x.id}')" aria-label="حذف ${x.name} من السلة">${icon('i-trash')}</button></div></div>`).join(''):'<div class="empty">السلة فارغة، اختار طبقًا من المنيو.</div>';
+function renderCart(){const rows=ITEMS.filter(x=>cart[x.id]);$('cartRows').innerHTML=rows.length?rows.map(x=>`<div class="cart-row"><img class="cart-thumb img-${x.img}" src="${IMGS[x.img]}" alt=""><div><div class="cart-name">${x.name}${x.size?' — '+x.size:''}</div></div><span class="line-price">${fmt(x.price*cart[x.id])}</span><div class="cart-tools"><div class="mini-qty"><button onclick="changeQty('${x.id}',1,this)" aria-label="زيادة ${x.name}">${icon('i-plus')}</button><b>${cart[x.id]}</b><button onclick="changeQty('${x.id}',-1,this)" aria-label="نقصان ${x.name}">${icon('i-minus')}</button></div></div></div>`).join(''):'<div class="empty">السلة فارغة، اختار طبقًا من المنيو.</div>';
 $('fulDelivery').classList.toggle('on',fulfill==='delivery');$('fulPickup').classList.toggle('on',fulfill==='pickup');
 $('deliveryFields').style.display=fulfill==='delivery'?'':'none';
 $('totalLabel').textContent=fulfill==='delivery'?'المجموع قبل التوصيل':'المجموع';
-$('deliveryNote').style.display=fulfill==='delivery'?'':'none';$('feeRow').style.display=fulfill==='delivery'?'':'none';
+$('deliveryNote').style.display=fulfill==='delivery'?'':'none';
 $('cartTotal').textContent=fmt(totals().total)}
 function removeItem(id){delete cart[id];saveCart();render();renderCart();toast('انحذف الطبق من السلة')}
 function openCart(fromHash=false){if(!totals().count)return;lastFocus=document.activeElement;menuScroll=window.scrollY;renderCart();sheetOpen=true;$('toTop').classList.remove('show');$('sheetWrap').classList.add('open');document.body.style.overflow='hidden';if(!fromHash)history.pushState({v:'cart'},'','#cart');setTimeout(()=>document.querySelector('.close').focus({preventScroll:true}),80)}
