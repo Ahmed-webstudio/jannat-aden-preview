@@ -2218,4 +2218,22 @@ new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,a
 </style><style>/* Pattern calm + full page 2026-12-27 Ahmed */
 #menu.active::before{opacity:.28!important}
 #menu .m-head{background:rgba(255,250,240,.22)!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
-</style></body></html>
+</style><style>/* Freeze + header + pattern fix 2026-12-27 Ahmed */
+.menu-view::before{display:none!important;animation:none!important}
+#menu.active::before{opacity:.34!important;inset:-40px -20px!important;will-change:auto!important;animation:jdPatternDrift 90s ease-in-out infinite alternate!important}
+.m-item{content-visibility:visible!important;contain-intrinsic-size:none!important}
+#menu .m-head{background:#fffaf0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:1px solid #eadfc8!important;box-shadow:0 6px 18px rgba(6,59,57,.10)!important}
+@media(prefers-reduced-motion:reduce){#menu.active::before{animation:none!important}}
+</style><script>(function(){
+function unlock(){if(!document.querySelector('.m-wrap.open,.jd-wrap.open'))document.body.style.overflow=''}
+new MutationObserver(unlock).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+document.addEventListener('touchend',unlock,{passive:true});
+document.addEventListener('click',function(){setTimeout(unlock,60)},{passive:true});
+unlock();
+})();</script><style>/* Overall smoothness 2026-12-27 Ahmed */
+html{scroll-behavior:auto!important}
+#menu button,#menu a,.jd-dock button,.m-sheet button,.jd-sheet button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body.sheet-open #menu.active::before{animation-play-state:paused!important}
+.jd-dock,.m-head{will-change:auto!important}
+.m-item img{content-visibility:visible}
+</style><script>(function(){var t;addEventListener('scroll',function(){document.body.classList.add('is-scrolling');clearTimeout(t);t=setTimeout(function(){document.body.classList.remove('is-scrolling')},160)},{passive:true})})();</script><style>body.is-scrolling #menu.active::before{animation-play-state:paused!important}</style></body></html>
