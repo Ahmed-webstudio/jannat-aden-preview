@@ -1203,6 +1203,45 @@ textarea.field{padding-top:11px}
 .menu-view .add{width:40px;min-width:40px;height:40px}
 .menu-view .qty{width:112px;min-width:112px;height:40px}
 @media(max-width:380px){.menu-view .qty{width:104px;min-width:104px}}
+
+/* Claude advice applied 2026-12-27: food is hero, calm menu */
+.menu-view{background:#f6efe3!important}
+.menu-view::before{opacity:.055!important;animation-duration:90s!important}
+.menu-view .head{background:rgba(246,239,227,.97)!important;box-shadow:0 1px 0 rgba(7,82,78,.12)!important;backdrop-filter:none!important}
+.menu-view .head h2{color:#07524e!important;font-family:"El Messiri","Readex Pro",serif!important}
+.menu-view .back,.menu-view .compact-back{background:#fff!important;color:#07524e!important;border:1px solid rgba(7,82,78,.16)!important;box-shadow:none!important}
+.menu-view .search{background:#fff!important;border:1px solid rgba(7,82,78,.16)!important;box-shadow:none!important}
+.menu-view .chip{background:#fff!important;border-color:rgba(7,82,78,.18)!important;color:#07524e!important}
+.menu-view .chip.on{background:#e3b95c!important;border-color:#e3b95c!important;color:#17302e!important}
+.menu-view .section-title{color:#07524e!important;font-family:"El Messiri","Readex Pro",serif!important}
+.menu-view .section-title::before,.menu-view .section-title::after{background:rgba(7,82,78,.18)!important}
+.menu-view footer{color:#6b5d49!important}
+.menu-view .item{display:grid!important;grid-template-columns:minmax(0,1fr) 112px!important;gap:12px!important;align-items:stretch!important;padding:10px!important;margin-bottom:12px!important;background:#fffdf8!important;border:1px solid rgba(7,82,78,.10)!important;border-radius:20px!important;box-shadow:0 8px 24px rgba(74,36,24,.08)!important;overflow:hidden}
+.menu-view .thumb-btn{grid-column:2;grid-row:1;width:112px!important;height:112px!important;border-radius:16px!important;overflow:hidden;padding:0;border:0;background:#eee}
+.menu-view .thumb{width:112px!important;height:112px!important;border-radius:16px!important;object-fit:cover!important;display:block}
+.menu-view .meta{grid-column:1;grid-row:1;padding:2px 0!important;display:flex;flex-direction:column;gap:8px;min-width:0}
+.menu-view .name,.menu-view .name-btn{font-size:19px!important;font-weight:800!important;color:#17302e!important;text-align:right}
+.menu-view .size-pills{display:flex;gap:6px;flex-wrap:wrap}
+.menu-view .size-pill{min-height:34px!important;border-radius:999px}
+.price-row{display:flex!important;direction:ltr;align-items:center;gap:10px;margin-top:auto!important;padding:0!important;border:0!important}
+.price-row .buy{position:static!important;width:112px;min-width:112px;height:42px;display:flex;align-items:center;justify-content:flex-start}
+.menu-view .add{width:42px;min-width:42px;height:42px}
+.menu-view .qty{width:112px;min-width:112px;height:42px}
+.price-row .price{font-size:17px!important;font-weight:800;color:#07524e!important;white-space:nowrap;direction:rtl}
+.menu-view .item.featured{display:flex!important;flex-direction:column;padding:0!important;gap:0!important}
+.menu-view .item.featured .thumb-btn{width:100%!important;height:190px!important;border-radius:0!important}
+.menu-view .item.featured .thumb{width:100%!important;height:190px!important;border-radius:0!important}
+.menu-view .item.featured .meta{padding:12px 14px 14px!important}
+.menu-view .head.compact .head-row{display:none!important}
+.menu-view .head.compact{padding-top:8px!important}
+.menu-view .head.compact .search-wrap{width:44px;margin-inline-start:auto!important;transition:width .25s ease}
+.menu-view .head.compact .search{height:42px!important;padding:0!important;color:transparent!important;cursor:pointer}
+.menu-view .head.compact .search::placeholder{color:transparent!important}
+.menu-view .head.compact .clear-search{display:none!important}
+.menu-view .head.search-open .search-wrap{width:100%}
+.menu-view .head.search-open .search{color:#17302e!important;padding-inline:42px!important;cursor:text}
+.menu-view .head.search-open .search::placeholder{color:#8a7a5f!important}
+@media(max-width:380px){.menu-view .item{grid-template-columns:minmax(0,1fr) 104px!important}.menu-view .thumb-btn,.menu-view .thumb{width:104px!important;height:104px!important}.menu-view .item.featured .thumb-btn,.menu-view .item.featured .thumb{width:100%!important;height:170px!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
@@ -1288,7 +1327,7 @@ function buyHTML(v,q){return q?`<div class="qty"><button onclick="changeQty('${v
 function pillsHTML(g,v){return g.map(o=>`<button type="button" class="size-pill ${o.id===v.id?'on':''}" onclick="pickSize('${o.id}')" aria-pressed="${o.id===v.id}">${o.size}${cart[o.id]?`<span class="in-cart">${cart[o.id]}</span>`:''}</button>`).join('')}
 function itemHTML(x,i){const g=groupOf(x),v=chosen(x),q=cart[v.id]||0;
 const pills=g.length>1?`<div class="size-pills" role="group" aria-label="اختر الحجم">${pillsHTML(g,v)}</div>`:(v.size?`<div class="size-note">${v.size}</div>`:'');
-return `<article class="item" data-key="${groupKey(x)}"><button type="button" class="thumb-btn" onclick="openDetail('${groupKey(x)}')" aria-label="تفاصيل ${v.name}"><img class="thumb img-${v.img}" src="${IMGS[v.img]}" alt="${v.name}${v.size?' '+v.size:''}" loading="lazy" decoding="async"></button><div class="meta"><button type="button" class="name name-btn" onclick="openDetail('${groupKey(x)}')">${v.name}</button>${pills}<div class="price-row"><div class="buy">${buyHTML(v,q)}</div><div class="price">${v.price.toLocaleString('en')}<small> دينار</small></div></div></div></article>`}
+return `<article class="item${(x.cats.includes('mandi')||x.cats.includes('hanith'))?' featured':''}" data-key="${groupKey(x)}"><button type="button" class="thumb-btn" onclick="openDetail('${groupKey(x)}')" aria-label="تفاصيل ${v.name}"><img class="thumb img-${v.img}" src="${IMGS[v.img]}" alt="${v.name}${v.size?' '+v.size:''}" loading="lazy" decoding="async"></button><div class="meta"><button type="button" class="name name-btn" onclick="openDetail('${groupKey(x)}')">${v.name}</button>${pills}<div class="price-row"><div class="buy">${buyHTML(v,q)}</div><div class="price">${v.price.toLocaleString('en')}<small> دينار</small></div></div></div></article>`}
 function dishWord(n){return n===1?'طبق واحد':n===2?'طبقان':n>=3&&n<=10?n+' أطباق':n+' طبقًا'}
 function centerChip(){requestAnimationFrame(()=>{const c=$('chips'),on=c.querySelector('.chip.on');if(!on)return;const cr=c.getBoundingClientRect(),orr=on.getBoundingClientRect(),delta=(orr.left+orr.width/2)-(cr.left+cr.width/2);if(Math.abs(delta)>2)c.scrollBy({left:delta,behavior:reduced?'auto':'smooth'})})} function render(){renderChips();const q=norm($('search').value);$('clearSearch').classList.toggle('show',!!q);const list=ITEMS.filter(x=>(q||cat==='all'||x.cats.includes(cat))&&matches(x,q));
 const seen=new Set(),cards=list.filter(x=>{const k=groupKey(x);if(seen.has(k))return false;seen.add(k);return true});
@@ -1304,9 +1343,9 @@ function saveCart(){localStorage.setItem('jannat-cart',JSON.stringify(cart))}
 function toast(msg){$('toastText').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),1500)}
 function fly(img){if(reduced||!img)return;const dock=document.querySelector('.dock');if(!dock||!dock.classList.contains('show'))return;const a=img.getBoundingClientRect(),b=dock.getBoundingClientRect();if(!a.width||!b.width)return;const d=document.createElement('img');d.className='fly';d.src=img.currentSrc||img.src;d.alt='';const size=Math.min(64,Math.max(44,a.width));d.style.width=d.style.height=size+'px';d.style.left=(a.left+a.width/2-size/2)+'px';d.style.top=(a.top+a.height/2-size/2)+'px';document.body.appendChild(d);const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);const lift=Math.min(120,Math.max(50,Math.abs(dy)*.35));const anim=d.animate([{transform:'translate(0,0) scale(1)',opacity:1,offset:0},{transform:`translate(${dx*.45}px,${dy*.45-lift}px) scale(.72)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.16)`,opacity:.25,offset:1}],{duration:680,easing:'cubic-bezier(.22,.8,.32,1)',fill:'forwards'});anim.onfinish=()=>{d.remove();dock.classList.remove('pop');void dock.offsetWidth;dock.classList.add('pop')};setTimeout(()=>d.remove(),900)}
 function changeQty(id,d,el){const x=ITEMS.find(v=>v.id===id);const card0=el?el.closest('.item'):null;const thumb0=card0?card0.querySelector('.thumb'):null;const flyImg=thumb0?thumb0.cloneNode():null;if(flyImg&&thumb0.getBoundingClientRect().width){flyImg.getBoundingClientRect=()=>thumb0.getBoundingClientRect()} cart[id]=Math.min(99,Math.max(0,(cart[id]||0)+d));if(!cart[id])delete cart[id];saveCart();const a=document.querySelector(`.item[data-key="${groupKey(x)}"]`);if(a){const v=chosen(x);a.querySelector('.buy').innerHTML=buyHTML(v,cart[v.id]||0);const pr=a.querySelector('.price');if(pr)pr.innerHTML=v.price.toLocaleString('en')+'<small> دينار</small>';const sp=a.querySelector('.size-pills');if(sp)sp.innerHTML=pillsHTML(groupOf(x),v)}renderDock(false);if(d>0&&!sheetOpen&&!detailOpen){fly(flyImg);toast('انضاف للسلة')}if(sheetOpen)renderCart()}
-$('search').addEventListener('input',()=>{if($('search').value.trim()&&cat!=='all'){cat='all';render();centerChip()}else{render();if(!$('search').value.trim())requestAnimationFrame(()=>updateSpy(true))}});
+document.querySelector('.search-wrap').addEventListener('click',e=>{const h=document.querySelector('.menu-view .head');if(h.classList.contains('compact')&&!h.classList.contains('search-open')){h.classList.add('search-open');setTimeout(()=>$('search').focus(),60)}});$('search').addEventListener('blur',()=>{if(!$('search').value)document.querySelector('.menu-view .head').classList.remove('search-open')});$('search').addEventListener('input',()=>{if($('search').value.trim()&&cat!=='all'){cat='all';render();centerChip()}else{render();if(!$('search').value.trim())requestAnimationFrame(()=>updateSpy(true))}});
 function updateSpy(force=false){if(!$('menu').classList.contains('active')||cat!=='all'||$('search').value.trim())return;const heads=[...document.querySelectorAll('[data-spy]')];let cur=heads.length?heads[0].dataset.spy:'all';const headEl=document.querySelector('.menu-view .head'),line=(headEl?headEl.getBoundingClientRect().bottom:150)+28;for(const h of heads){if(h.getBoundingClientRect().top<=line)cur=h.dataset.spy}const docH=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);if(heads.length&&window.scrollY+window.innerHeight>=docH-90)cur=heads[heads.length-1].dataset.spy;if(force||cur!==spyCat){spyCat=cur;renderChips();centerChip()}}
-let spyTick=false;addEventListener('scroll',()=>{const on=$('menu').classList.contains('active');$('toTop').classList.toggle('show',window.scrollY>650&&on&&!sheetOpen&&!detailOpen);if(on&&cat==='all'&&!$('search').value.trim()&&!spyTick){spyTick=true;requestAnimationFrame(()=>{spyTick=false;updateSpy()})}},{passive:true});
+let spyTick=false;addEventListener('scroll',()=>{const on=$('menu').classList.contains('active');document.querySelector('.menu-view .head')?.classList.toggle('compact',on&&window.scrollY>180);$('toTop').classList.toggle('show',window.scrollY>650&&on&&!sheetOpen&&!detailOpen);if(on&&cat==='all'&&!$('search').value.trim()&&!spyTick){spyTick=true;requestAnimationFrame(()=>{spyTick=false;updateSpy()})}},{passive:true});
 function setFulfill(f){fulfill=f;localStorage.setItem('jannat-fulfill',f);renderCart()}
 function renderCart(){const rows=ITEMS.filter(x=>cart[x.id]);$('cartRows').innerHTML=rows.length?rows.map(x=>`<div class="cart-row"><img class="cart-thumb img-${x.img}" src="${IMGS[x.img]}" alt=""><div class="cart-info"><div class="cart-name">${x.name}${x.size?' — '+x.size:''}</div><span class="line-price">${fmt(x.price*cart[x.id])}</span></div><div class="cart-tools"><div class="mini-qty"><button onclick="changeQty('${x.id}',1,this)" aria-label="زيادة ${x.name}">${icon('i-plus')}</button><b>${cart[x.id]}</b><button onclick="changeQty('${x.id}',-1,this)" aria-label="نقصان ${x.name}">${icon('i-minus')}</button></div></div></div>`).join(''):'<div class="empty">السلة فارغة، اختار طبقًا من المنيو.</div>';
 $('fulDelivery').classList.toggle('on',fulfill==='delivery');$('fulPickup').classList.toggle('on',fulfill==='pickup');
