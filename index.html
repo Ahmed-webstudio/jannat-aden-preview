@@ -2315,4 +2315,49 @@ body.menu-enter #menu .m-item:nth-of-type(5){animation-delay:.16s!important}
 body.menu-enter #menu .m-item:nth-of-type(n+6){animation-delay:.2s!important}
 body.menu-enter .jd-dock{animation:jdMenuDockIn .44s cubic-bezier(.22,1,.36,1) .08s both!important}
 @media (prefers-reduced-motion:reduce){body.menu-enter #menu .m-head,body.menu-enter #menu .m-sect,body.menu-enter #menu .m-item,body.menu-enter .jd-dock{animation:none!important}}
-</style></body></html>
+</style><style>/* Ahmed: smooth delivery/pickup transition */
+.m-fulfill{position:relative!important;isolation:isolate}
+.m-fulfill::before{content:"";position:absolute;top:4px;bottom:4px;right:4px;width:calc((100% - 12px)/2);border-radius:999px;background:#063b39;box-shadow:0 4px 12px rgba(6,59,57,.25);transform:translateX(0);transition:transform .34s cubic-bezier(.32,.72,0,1);z-index:0;will-change:transform}
+.m-fulfill.pickup::before{transform:translateX(calc(-100% - 4px))}
+.m-fulfill button{position:relative;z-index:1;background:transparent!important;box-shadow:none!important;transition:color .28s ease,transform .16s ease!important;-webkit-tap-highlight-color:transparent}
+.m-fulfill button:active{transform:scale(.985)}
+#mDeliveryFields{overflow:hidden;will-change:height,opacity,transform}
+#mDeliveryNote{transition:opacity .28s ease}
+#mTotalLabel{transition:opacity .2s ease}
+@media(prefers-reduced-motion:reduce){.m-fulfill::before,.m-fulfill button,#mDeliveryNote,#mTotalLabel{transition:none!important}}
+</style><script>
+(function(){
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+var wrap=document.querySelector('.m-fulfill'),fields=document.getElementById('mDeliveryFields'),note=document.getElementById('mDeliveryNote');
+function sync(){if(wrap)wrap.classList.toggle('pickup',fulfill==='pickup')}
+sync();
+var orig=mSetFulfill,timer=null;
+window.mSetFulfill=function(f){
+ if(f===fulfill){sync();return}
+ clearTimeout(timer);
+ var startH=fields?fields.offsetHeight:0;
+ orig(f);sync();
+ if(!fields||reduced){if(fields){fields.style.height='';fields.style.opacity='';fields.style.transform=''}return}
+ if(f==='pickup'){
+   fields.style.display='block';fields.style.height=startH+'px';fields.style.opacity='1';fields.style.transform='translateY(0)';
+   if(note){note.style.display='block';note.style.opacity='1'}
+   requestAnimationFrame(function(){requestAnimationFrame(function(){
+     fields.style.transition='height .34s cubic-bezier(.32,.72,0,1),opacity .26s ease,transform .34s cubic-bezier(.32,.72,0,1)';
+     fields.style.height='0px';fields.style.opacity='0';fields.style.transform='translateY(-6px)';
+     if(note)note.style.opacity='0';
+   })});
+   timer=setTimeout(function(){fields.style.display='none';fields.style.transition='';fields.style.height='';fields.style.opacity='';fields.style.transform='';if(note){note.style.display='none';note.style.opacity=''}},360);
+ }else{
+   fields.style.display='block';fields.style.height='0px';fields.style.opacity='0';fields.style.transform='translateY(-6px)';
+   if(note){note.style.display='block';note.style.opacity='0'}
+   var target=fields.scrollHeight;
+   requestAnimationFrame(function(){requestAnimationFrame(function(){
+     fields.style.transition='height .34s cubic-bezier(.32,.72,0,1),opacity .3s ease .04s,transform .34s cubic-bezier(.32,.72,0,1)';
+     fields.style.height=target+'px';fields.style.opacity='1';fields.style.transform='translateY(0)';
+     if(note)note.style.opacity='1';
+   })});
+   timer=setTimeout(function(){fields.style.transition='';fields.style.height='';fields.style.opacity='';fields.style.transform=''},380);
+ }
+};
+})();
+</script></body></html>
