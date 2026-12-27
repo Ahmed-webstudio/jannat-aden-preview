@@ -1506,6 +1506,11 @@ textarea.field{padding-top:11px}
 .menu-view .item.small .thumb-btn,.menu-view .item.wide .thumb-btn{width:104px!important;height:104px!important;flex:none!important}
 .menu-view .item.small .thumb,.menu-view .item.wide .thumb{width:104px!important;height:104px!important}
 .menu-view .item.small .meta,.menu-view .item.wide .meta{width:auto!important}
+.menu-view .item.small,.menu-view .item.wide{height:auto!important;min-height:0!important;grid-template-columns:104px minmax(0,1fr)!important}
+.menu-view .item.small .meta{padding:0!important}
+#menu .item.small,#menu .item.wide{display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;grid-template-areas:none!important;height:auto!important}
+#menu .item.small .thumb-btn,#menu .item.wide .thumb-btn{width:104px!important;height:104px!important;grid-column:auto!important;grid-row:auto!important}
+#menu .item.small .meta,#menu .item.wide .meta{grid-column:auto!important;grid-row:auto!important}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
