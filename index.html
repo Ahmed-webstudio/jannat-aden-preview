@@ -1828,11 +1828,12 @@ let phone='',area='',address='';
 if(fulfill==='delivery'){phone=$('mPhone').value.replace(/[^0-9+]/g,'');if(phone.replace(/\D/g,'').length<10){mBad('mPhone','mPhoneErr');return}
 area=$('mArea').value.trim();if(!area){mBad('mArea','mAreaErr');return}
 address=$('mAddress').value.trim();if(!address){mBad('mAddress','mAddressErr');return}}
-let msg='السلام عليكم جنات عدن، اريد اطلب:\n'+rows.map((x,i)=>`${i+1}. ${x.name}${x.size?'<span class="m-csize">'+x.size+'</span>':''} ×${cart[x.id]} = ${fmt(x.price*cart[x.id])}`).join('\n');
-msg+=fulfill==='delivery'?`\n\nالمجموع قبل التوصيل: ${fmt(totals().total)}\nأجرة التوصيل تُؤكد عبر واتساب.`:`\n\nالمجموع: ${fmt(totals().total)}`;
-msg+=`\nالاسم: ${name}\nطريقة الاستلام: ${fulfill==='delivery'?'توصيل':'استلام من المطعم'}`;
-if(fulfill==='delivery')msg+=`\nرقم الهاتف: ${phone}\nالمنطقة: ${area}\nالعنوان: ${address}`;
-const notes=$('mNotes').value.trim();if(notes)msg+=`\nالملاحظات: ${notes}`;
+const plain=t=>String(t||'').replace(/<[^>]*>/g,'').trim();
+let msg='السلام عليكم جنات عدن، أريد أطلب:\n'+rows.map(x=>'• '+plain(x.name)+(x.size?' ('+plain(x.size)+')':'')+' ×'+cart[x.id]+' — '+fmt(x.price*cart[x.id])).join('\n');
+msg+='\nالمجموع: '+fmt(totals().total)+(fulfill==='delivery'?' (أجرة التوصيل تُؤكد هنا)':'');
+msg+='\nالاسم: '+name+'\nالاستلام: '+(fulfill==='delivery'?'توصيل':'استلام من المطعم');
+if(fulfill==='delivery')msg+='\nالهاتف: '+phone+'\nالمنطقة: '+area+'\nالعنوان: '+address;
+const notes=$('mNotes').value.trim();if(notes)msg+='\nملاحظات: '+notes;
 window.open('https://wa.me/9647889224445?text='+encodeURIComponent(msg),'_blank','noopener')}
 mRender();
 if(location.hash==='#menu')setView(true);
