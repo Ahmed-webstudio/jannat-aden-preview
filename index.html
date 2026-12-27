@@ -1772,7 +1772,7 @@ let cart={};try{cart=JSON.parse(localStorage.getItem('jannat-cart')||'{}')}catch
 let sel={},cat='all',spyCat='all',fulfill=localStorage.getItem('jannat-fulfill')||'delivery',menuScroll=0,detailKey=null,detailId=null,detailQty=1,detailScroll=0;
 const GROUPS=[['mandi-chicken-full','mandi-chicken-half'],['hanith-chicken-full','hanith-chicken-half'],['fish-15','fish-20','fish-25','fish-30']];
 const SECTIONS=[['mandi','المندي',x=>x.cats.includes('mandi')&&!x.cats.includes('fish')],['hanith','الحنيذ',x=>x.cats.includes('hanith')],['chicken','الدجاج',x=>['madhbi-chicken','madghout-chicken'].includes(x.id)],['meat','اللحم',x=>['kabsa-meat','madghout-meat','barm-meat'].includes(x.id)],['fish','السمك',x=>x.cats.includes('fish')]];
-function setView(menuOn){if(menuOn){$('home').classList.remove('intro');document.body.classList.add('menu-seen')}document.body.classList.toggle('menu-on',menuOn);$('home').classList.toggle('active',!menuOn);$('menu').classList.toggle('active',menuOn);mRenderDock()}
+function setView(menuOn){const was=$('menu').classList.contains('active');if(menuOn){$('home').classList.remove('intro');document.body.classList.add('menu-seen')}document.body.classList.toggle('menu-on',menuOn);$('home').classList.toggle('active',!menuOn);$('menu').classList.toggle('active',menuOn);if(menuOn&&!was){document.body.classList.add('menu-enter');clearTimeout(window.__menuEnterT);window.__menuEnterT=setTimeout(()=>document.body.classList.remove('menu-enter'),760)}mRenderDock()}
 function showMenu(){setView(true);if(location.hash!=='#menu')history.pushState({v:'menu'},'','#menu');requestAnimationFrame(()=>window.scrollTo(0,menuScroll))}
 function showHome(){menuScroll=window.scrollY;setView(false);if(location.hash==='#menu')history.back();else history.replaceState({v:'home'},'','#');window.scrollTo(0,0)}
 addEventListener('popstate',()=>{if($('mDetailWrap').classList.contains('open')){mCloseDetail(true);return}if($('mCartWrap').classList.contains('open')){mCloseCart(true);return}const m=location.hash==='#menu';setView(m);if(m)requestAnimationFrame(()=>window.scrollTo(0,menuScroll))});
@@ -2301,4 +2301,18 @@ body.menu-on::before{display:none!important;content:none!important;animation:non
 <script>document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('img'))e.preventDefault()});document.addEventListener('dragstart',function(e){if(e.target.closest&&e.target.closest('img'))e.preventDefault()});new MutationObserver(function(){document.querySelectorAll('img:not([draggable="false"])').forEach(function(i){i.draggable=false})}).observe(document.documentElement,{childList:true,subtree:true});document.querySelectorAll('img').forEach(function(i){i.draggable=false});</script>
 <style>/* Dock shrink 2026-12-27 Ahmed */.jd-dock{padding:5px 8px!important;border-radius:22px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important}.jd-dock button{gap:1px!important;padding:4px 0 3px!important;font-size:12px!important;line-height:1.2!important;min-height:52px!important;border-radius:16px!important}.jd-dock svg{width:21px!important;height:21px!important}.jd-total{min-height:12px!important;font-size:10px!important;line-height:1.15!important}.jd-badge{top:-3px!important;min-width:18px!important;height:18px!important;font-size:11px!important}</style>
 <style>/* Dock vertical center 2026-12-27 Ahmed */ .jd-dock{align-items:stretch!important}.jd-dock button{justify-content:center!important}</style>
-</body></html>
+<style>/* Menu open transition 2026-12-27 Ahmed: smooth, fast, taps never blocked */
+@keyframes jdMenuHeadIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes jdMenuItemIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes jdMenuDockIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.menu-enter #menu .m-head{animation:jdMenuHeadIn .38s cubic-bezier(.22,1,.36,1) both!important}
+body.menu-enter #menu .m-sect{animation:jdMenuItemIn .42s cubic-bezier(.22,1,.36,1) both!important}
+body.menu-enter #menu .m-item{animation:jdMenuItemIn .46s cubic-bezier(.22,1,.36,1) both!important}
+body.menu-enter #menu .m-item:nth-of-type(2){animation-delay:.04s!important}
+body.menu-enter #menu .m-item:nth-of-type(3){animation-delay:.08s!important}
+body.menu-enter #menu .m-item:nth-of-type(4){animation-delay:.12s!important}
+body.menu-enter #menu .m-item:nth-of-type(5){animation-delay:.16s!important}
+body.menu-enter #menu .m-item:nth-of-type(n+6){animation-delay:.2s!important}
+body.menu-enter .jd-dock{animation:jdMenuDockIn .44s cubic-bezier(.22,1,.36,1) .08s both!important}
+@media (prefers-reduced-motion:reduce){body.menu-enter #menu .m-head,body.menu-enter #menu .m-sect,body.menu-enter #menu .m-item,body.menu-enter .jd-dock{animation:none!important}}
+</style></body></html>
