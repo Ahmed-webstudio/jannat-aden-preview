@@ -1615,6 +1615,27 @@ textarea.field{padding-top:11px}
 .m-detail-row{margin-top:20px;gap:12px}
 .m-confirm{flex:1;justify-content:center;background:#063b39;border-radius:999px;padding:15px 18px}
 .m-crow img{border-radius:50%;object-fit:contain;background:#e9efec}
+
+/* Pro design round 2026-12-27 */
+.m-main{--g:#063b39;--gold:#c9a24b;--gold2:#e8c87a;--ink:#17302e;--mut:#71806f;--line:#eee0c4}
+.m-sect{display:flex;align-items:center;gap:10px;font-size:20px!important;color:var(--g)!important;margin:26px 0 4px!important}
+.m-sect:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.m-sect:before{content:"◆";font-size:8px;color:var(--gold)}
+.m-item{padding:16px 0!important;gap:14px!important;border-bottom:1px solid var(--line)!important}
+.m-photo{box-shadow:0 0 0 1.5px var(--gold2),0 8px 18px rgba(6,59,57,.14)!important;background:#f6ecd4!important}
+.m-name{font-size:16.5px!important;font-weight:800!important;color:var(--ink)!important}
+.m-price{font-variant-numeric:tabular-nums;font-weight:800!important;color:#8a5f14!important}
+.m-price small{font-size:11px;color:var(--mut);font-weight:600}
+.m-add{background:var(--g)!important;color:var(--gold2)!important;box-shadow:0 4px 10px rgba(6,59,57,.22);transition:transform .15s ease,background .2s}
+.m-add:active,.m-pill:active,.m-tab:active{transform:scale(.96)}
+.m-tab.on{background:var(--g)!important;color:var(--gold2)!important;border-color:var(--g)!important}
+.m-search:focus-within{box-shadow:0 0 0 2px var(--gold2);border-color:var(--gold)!important}
+.m-pill.on{background:var(--g)!important;color:var(--gold2)!important;border-color:var(--g)!important}
+.m-sheet{box-shadow:0 -12px 40px rgba(6,59,57,.18)}
+.m-detail-img{box-shadow:0 0 0 2px var(--gold2),0 14px 30px rgba(6,59,57,.18)!important;background:#f6ecd4!important}
+.m-confirm{background:var(--g)!important;color:var(--gold2)!important;font-weight:800}
+.m-dock{box-shadow:0 10px 26px rgba(6,59,57,.3)}
+@media(prefers-reduced-motion:reduce){.m-item{animation:none!important}}
 </style><style>
 /* Home palette + motion 2026-12-27 */
 #menu{background:#fffaf0!important}
