@@ -1140,6 +1140,38 @@ textarea.field{padding-top:11px}
 .dock .sum{color:#fffaf0;text-shadow:0 1px 8px rgba(4,48,46,.55)}
 .dock .sum small{color:#e8c87a}
 .dock #reviewBtn{background:#e3b95c;color:#17302e;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+
+/* Ahmed 2026-12-27: home font everywhere in menu, compact cards, gentle motion */
+.menu-view,.menu-view button,.menu-view input,.sheet,.sheet button,.sheet input,.sheet textarea,.detail-sheet,.detail-sheet button,.dock,.toast{font-family:"Readex Pro",system-ui,sans-serif!important}
+.menu-view .head h2{font-size:22px;font-weight:800;letter-spacing:0}
+.menu-view .section-title{font-size:18px;font-weight:800}
+.menu-view .name,.menu-view .name-btn{font-size:15.5px;font-weight:700;line-height:1.35}
+.menu-view .chip{font-weight:700}.menu-view .search{font-weight:500}
+.sheet h3,.detail-sheet h3{font-weight:800}
+.menu-view main{padding:0 10px}
+.menu-view .item{grid-template-columns:56px minmax(0,1fr);column-gap:9px;padding:7px 9px;margin-bottom:7px;border-radius:16px;box-shadow:0 5px 14px rgba(0,0,0,.16)}
+.thumb-btn,.menu-view .thumb{width:56px;height:56px}
+.menu-view .meta{gap:3px}
+.size-pill{min-height:25px;padding:0 9px;font-size:12px}
+.size-note{font-size:12px}
+.price-row{grid-template-columns:96px minmax(0,1fr);gap:6px;padding-top:4px}
+.price-row .buy{width:96px;min-width:96px;height:32px}
+.menu-view .price{font-size:14.5px;font-weight:800;text-align:left;justify-self:end}
+.menu-view .add{width:32px;min-width:32px;height:32px}
+.menu-view .qty{width:96px;height:32px}
+.menu-view .qty button{width:28px;height:28px}
+.menu-view .section-title{margin:14px 2px 7px}
+.menu-view .item.reveal{opacity:0;transform:translateY(10px)}
+.menu-view .item.reveal.in{opacity:1;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+.menu-view button,.sheet button,.detail-sheet button,.dock button{transition:transform .16s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+.menu-view button:active,.sheet button:active,.detail-sheet button:active,.dock button:active{transform:scale(.96)}
+.menu-view .chip{transition:transform .16s ease,background-color .25s ease,color .25s ease}
+.thumb-btn img{transition:transform .35s ease}.thumb-btn:active img{transform:scale(1.06)}
+.dock.pop{animation:dockPop .38s cubic-bezier(.22,1,.36,1)}
+@keyframes dockPop{0%{transform:translateY(4px) scale(.985)}55%{transform:translateY(-2px) scale(1.012)}100%{transform:none}}
+.sheet,.detail-sheet{animation:sheetIn .34s cubic-bezier(.22,1,.36,1) both}
+@media(max-width:380px){.menu-view .item{grid-template-columns:54px minmax(0,1fr);padding:7px 8px}.thumb-btn,.menu-view .thumb{width:54px;height:54px}.price-row{grid-template-columns:92px minmax(0,1fr)}.price-row .buy,.menu-view .qty{width:92px;min-width:92px}}
+@media(prefers-reduced-motion:reduce){.menu-view .item.reveal{opacity:1;transform:none}.dock.pop,.sheet,.detail-sheet{animation:none!important}.menu-view button,.sheet button,.detail-sheet button,.dock button{transition:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
@@ -1236,7 +1268,7 @@ else $('items').innerHTML=cards.map(itemHTML).join('');
 renderDock()}
 function clearSearch(){$('search').value='';cat='all';render();requestAnimationFrame(()=>updateSpy(true));$('search').focus()}
 function totals(){let count=0,total=0;for(const x of ITEMS){const q=cart[x.id]||0;count+=q;total+=q*x.price}return{count,total}}
-function renderDock(pop=false){const t=totals(),d=document.querySelector('.dock');d.classList.toggle('show',!!t.count&&$('menu').classList.contains('active'));document.body.classList.toggle('dock-on',!!t.count&&$('menu').classList.contains('active'));$('dockCount').textContent='السلة · '+dishWord(t.count);$('dockTotal').textContent=fmt(t.total);$('reviewBtn').disabled=!t.count;}
+function renderDock(pop=false){const t=totals(),d=document.querySelector('.dock');d.classList.toggle('show',!!t.count&&$('menu').classList.contains('active'));document.body.classList.toggle('dock-on',!!t.count&&$('menu').classList.contains('active'));$('dockCount').textContent='السلة · '+dishWord(t.count);$('dockTotal').textContent=fmt(t.total);$('reviewBtn').disabled=!t.count;if(pop&&t.count){d.classList.remove('pop');void d.offsetWidth;d.classList.add('pop')}}
 function saveCart(){localStorage.setItem('jannat-cart',JSON.stringify(cart))}
 function toast(msg){$('toastText').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),1500)}
 function fly(from){if(reduced||!from)return;const a=from.getBoundingClientRect(),b=document.querySelector('.dock').getBoundingClientRect();const d=document.createElement('div');d.className='fly';d.style.left=(a.left+a.width/2-9)+'px';d.style.top=(a.top+a.height/2-9)+'px';document.body.appendChild(d);requestAnimationFrame(()=>{d.style.transform=`translate(${b.left+b.width/2-(a.left+a.width/2)}px,${b.top+b.height/2-(a.top+a.height/2)}px) scale(.45)`;d.style.opacity='0'});setTimeout(()=>d.remove(),680)}
@@ -1279,4 +1311,6 @@ msg+=`\nالاسم: ${name}\nطريقة الاستلام: ${fulfill==='delivery'
 if(fulfill==='delivery'){msg+=`\nرقم الهاتف: ${phone}\nالمنطقة: ${area}\nالعنوان: ${address}`;if(locLink)msg+=`\nالموقع: ${locLink}`}
 const notes=$('custNotes').value.trim();if(notes)msg+=`\nالملاحظات: ${notes}`;window.open('https://wa.me/9647889224445?text='+encodeURIComponent(msg),'_blank','noopener')}
 if(locLink)$('locStatus').textContent='الموقع مضاف للطلب';render();if(location.hash==='#cart'&&totals().count){setView(true);openCart(true)}
+
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});const watch=()=>document.querySelectorAll('.menu-view .item:not(.reveal)').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=Math.min(i%6,5)*35+'ms';io.observe(el)});watch();new MutationObserver(watch).observe(document.querySelector('.menu-view main'),{childList:true,subtree:true})})();
 </script></body></html>
