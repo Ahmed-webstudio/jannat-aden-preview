@@ -1591,6 +1591,30 @@ textarea.field{padding-top:11px}
 .m-toast.show{opacity:1;transform:translate(-50%,0)}
 .m-fly{position:fixed;z-index:80;border-radius:14px;pointer-events:none;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .65s}
 @media(max-width:380px){.m-item{grid-template-columns:92px minmax(0,1fr);gap:12px}.m-photo{width:92px;height:92px}.m-name{font-size:16.5px}}
+
+/* Header/footer/detail redesign 2026-12-27 Ahmed */
+#menu{padding-bottom:36px}
+.m-head{background:rgba(247,248,250,.96);backdrop-filter:blur(10px);border-bottom:0;box-shadow:0 1px 0 #e8ecf1}
+.m-title{padding:16px 16px 2px}
+.m-title h2{text-align:right;font-size:24px}
+.m-back{background:#fff;border:1px solid #e3e8ef;box-shadow:0 2px 8px rgba(20,33,61,.05)}
+.m-search input{background:#fff;border:1px solid #e3e8ef;height:46px}
+.m-tabs{gap:8px;padding:10px 16px 12px}
+.m-tab{border:1px solid #e3e8ef;background:#fff;border-radius:999px;padding:7px 16px;font-size:14.5px}
+.m-tab.on{background:#063b39;border-color:#063b39;color:#fff}
+.m-photo{border-radius:50%;background:#e9efec;box-shadow:inset 0 0 0 1px #dfe7e2}
+.m-photo img{object-fit:contain}
+.m-foot{margin:30px 16px 0;max-width:728px;background:#063b39;color:#e6f2ee;border-radius:20px;padding:20px 18px;line-height:1.9}
+.m-foot a{color:#e8c87a}
+.m-sheet{border-radius:28px 28px 0 0;padding:16px 20px calc(22px + env(safe-area-inset-bottom))}
+.m-detail-img{width:min(62vw,248px);height:min(62vw,248px);margin:6px auto 4px;border-radius:50%;object-fit:contain;background:#e9efec;box-shadow:inset 0 0 0 1px #dfe7e2}
+#mDetailBody h3{text-align:center!important;font-size:23px}
+#mDetailBody .m-size{text-align:center}
+.m-detail-price{text-align:center;font-size:21px}
+#mDetailBody .m-pills{justify-content:center;margin-top:14px}
+.m-detail-row{margin-top:20px;gap:12px}
+.m-confirm{flex:1;justify-content:center;background:#063b39;border-radius:999px;padding:15px 18px}
+.m-crow img{border-radius:50%;object-fit:contain;background:#e9efec}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
