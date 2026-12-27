@@ -2,7 +2,7 @@
 <title>جنات عدن — النجف</title><meta name="description" content="منيو جنات عدن النجف: مندي وحنيذ وسمك بأسعار واضحة وطلب جاهز بالواتساب."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#063b39">
 <meta property="og:title" content="جنات عدن — النجف"><meta property="og:description" content="مندي وحنيذ وسمك، بأسعار واضحة وطلب جاهز بالواتساب."><meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>html,body{background:#032f2d}
 /* Home font applied to menu 2026-12-27 Ahmed */
 #menu,#menu *, .jd-sheet,.jd-sheet *, .m-dock,.m-dock *, .dock,.dock *, .sheet,.sheet *, .detail-sheet,.detail-sheet *, .toast,.toast *{font-family:"El Messiri","Readex Pro",serif!important}
@@ -1744,7 +1744,7 @@ body.dock-on #menu{padding-bottom:108px!important}
 
 <section id="menu" class="view menu-view">
 <header class="m-head">
-<div class="m-title"><button class="m-back" onclick="showHome()" aria-label="رجوع للرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button><h2>المنيو</h2><span class="m-spacer"></span></div>
+<div class="m-title"><button class="m-back" onclick="showHome()" aria-label="رجوع للرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button><h2>المنيـــو</h2><img class="m-logo" id="mLogo" alt="شعار جنات عدن"></div>
 <div class="m-search"><svg class="m-sicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="mSearch" type="text" inputmode="search" placeholder="ابحث في المنيو" aria-label="ابحث في المنيو" autocomplete="off"><button id="mClear" class="m-clear" onclick="mClearSearch()" aria-label="مسح البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <nav id="mTabs" class="m-tabs" aria-label="أقسام المنيو"></nav>
 </header>
@@ -1923,7 +1923,7 @@ function jdGo(id){jdClose('jdSections');if(typeof mSetCat==='function')mSetCat(i
 function jdCart(){if(typeof mOpenCart==='function')mOpenCart()}
 function jdTop(){const open=document.querySelector('.jd-wrap.open,.m-wrap.open');document.getElementById('jdTop').classList.toggle('show',document.body.classList.contains('menu-on')&&window.scrollY>600&&!open)}
 addEventListener('scroll',jdTop,{passive:true});
-(function(){const lg=document.querySelector('.logo-wrap img');if(lg)document.getElementById('jdLogo').src=lg.src;
+(function(){const lg=document.querySelector('.logo-wrap img');if(lg)document.getElementById('jdLogo').src=lg.src;var ml=document.getElementById('mLogo');if(ml)ml.src=lg.src;
 jdTop()})();
 </script>
 
@@ -2261,4 +2261,8 @@ body.sheet-open #menu.active::before{animation-play-state:paused!important}
 </style><style>/* Handle neutral + X photo corner 2026-12-27 Ahmed */
 .m-handle,.jd-handle{background:#d9cdb2!important;box-shadow:none!important}
 #mDetailWrap .m-close{top:40px!important;left:24px!important;z-index:6!important;background:rgba(255,250,240,.94)!important;box-shadow:0 2px 10px rgba(6,59,57,.18)}
+</style><style>/* Menu title + header logo 2026-12-27 Ahmed */
+#menu .m-title{align-items:center!important}
+#menu .m-title h2{font-family:"Amiri","El Messiri",serif!important;font-size:30px!important;font-weight:700!important;line-height:1.15!important;color:#063b39!important;letter-spacing:0!important}
+.m-logo{width:46px!important;height:46px!important;flex:0 0 46px!important;object-fit:contain!important;display:block!important}
 </style></body></html>
