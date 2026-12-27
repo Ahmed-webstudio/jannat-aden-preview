@@ -2238,4 +2238,17 @@ body.sheet-open #menu.active::before{animation-play-state:paused!important}
 .m-item img{content-visibility:visible}
 </style><script>(function(){var t;addEventListener('scroll',function(){document.body.classList.add('is-scrolling');clearTimeout(t);t=setTimeout(function(){document.body.classList.remove('is-scrolling')},160)},{passive:true})})();</script><style>body.is-scrolling #menu.active::before{animation-play-state:paused!important}</style><style>/* detail photos 2026-12-27 Ahmed */
 .m-detail-img{width:100%!important;height:auto!important;aspect-ratio:4/5;max-height:54svh;object-fit:contain!important;border-radius:20px!important;margin:2px auto 4px!important;background:#f6ecd4!important;box-shadow:0 14px 30px rgba(6,59,57,.16)!important}
-</style></body></html>
+</style><style>/* Detail full-bleed + sheet lag fix 2026-12-27 Ahmed */
+#mDetailWrap .m-sheet{padding:0 0 calc(16px + env(safe-area-inset-bottom))!important;overflow:hidden auto;max-height:96dvh}
+#mDetailWrap .m-handle{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:3;background:rgba(255,250,240,.85)}
+#mDetailWrap .m-close{z-index:3}
+#mDetailBody .m-detail-img{display:block;width:100%!important;height:min(50dvh,100vw)!important;aspect-ratio:auto!important;max-height:none!important;object-fit:cover!important;object-position:center 58%;border-radius:0 0 24px 24px!important;margin:0 0 12px!important;box-shadow:none!important;background:#3a0d0d!important}
+#mDetailBody h3,#mDetailBody .m-size,#mDetailBody .m-detail-price,#mDetailBody .m-pills,#mDetailBody .m-detail-row{margin-inline:18px}
+#mDetailBody h3{text-align:center!important;margin-top:0!important;font-size:22px}
+#mDetailBody .m-detail-price{text-align:center;font-size:19px;margin-top:2px}
+#mDetailBody .m-pills{justify-content:center}
+.m-sheet,.jd-sheet{transition:transform .28s cubic-bezier(.32,.72,0,1)!important;box-shadow:0 -6px 24px rgba(6,59,57,.14)!important;contain:layout paint}
+.m-wrap,.jd-wrap{transition:opacity .2s ease,visibility 0s linear .28s}
+.jd-sect{box-shadow:none!important}.jd-wrap.open .jd-sect{animation:none!important}
+#mCartWrap .m-cartfoot{box-shadow:none!important}
+</style><script>(function(){function pre(){document.querySelectorAll('#jdSections img').forEach(function(i){i.loading='eager';if(i.decode)i.decode().catch(function(){})})}if('requestIdleCallback'in window)requestIdleCallback(pre,{timeout:1500});else setTimeout(pre,600)})();</script></body></html>
