@@ -747,6 +747,56 @@ button.dock-icon:active{transform:scale(.94)}
 .sheet .total{padding:8px 0 2px}
 .sheet .note{margin:2px 0 0;text-align:right}
 .wa{margin-top:10px}
+
+/* menu redesign 2026-12-27: ivory printed-menu cards on home green */
+.menu-view{background:radial-gradient(ellipse 90% 34% at 85% -4%,rgba(227,185,92,.18),transparent 60%),radial-gradient(circle at 14px 14px,rgba(227,185,92,.07) 1.2px,transparent 1.3px) 0 0/34px 34px,linear-gradient(180deg,#063b39,#032825 420px)}
+.menu-view .head{background:rgba(4,47,45,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(227,185,92,.28);box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.menu-view .head h2{font-size:28px}
+.menu-view .search{background:#fffaf0;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(227,185,92,.45),0 8px 20px rgba(0,0,0,.18)}
+.menu-view .chip{background:transparent;border-color:rgba(255,250,240,.32);color:#f3ead6}
+.menu-view .chip.on{background:#e3b95c;color:#17302e;border-color:#e3b95c}
+.menu-view .section-title{justify-content:center;text-align:center;font-size:24px;margin:30px 4px 14px;gap:12px}
+.menu-view .section-title:before{order:0}
+.menu-view .section-title:after{background:linear-gradient(90deg,rgba(227,185,92,.55),transparent)}
+.menu-view .item{background:linear-gradient(150deg,#fffaf0,#f6ead2);border:1px solid rgba(227,185,92,.5);border-radius:28px;padding:14px;margin-bottom:14px;box-shadow:0 16px 34px rgba(0,0,0,.28);grid-template-columns:108px minmax(0,1fr);column-gap:14px}
+.menu-view .thumb{width:108px;height:108px;border-radius:50%;object-fit:contain;background:radial-gradient(circle,#fff 58%,#efe0c2);border:2px solid rgba(185,138,54,.55);box-shadow:0 10px 22px rgba(90,60,10,.28);filter:none}
+.menu-view .name{color:#17302e;font-size:20px}
+.menu-view .size-pill{background:transparent;border:1px solid rgba(7,82,78,.35);color:#07524e}
+.menu-view .size-pill.on{background:#07524e;color:#fffaf0;border-color:#07524e}
+.menu-view .price-row{border-top:1px solid rgba(185,138,54,.35);padding-top:9px;margin-top:9px}
+.menu-view .price{color:#9a6b1e;font-size:18px}
+.menu-view .price small{color:#8a7a5f}
+.menu-view .add{background:#07524e;color:#fffaf0;box-shadow:0 10px 20px rgba(7,82,78,.35)}
+.menu-view .qty{background:#07524e;color:#fffaf0}
+.menu-view .qty button{background:rgba(255,250,240,.16);color:#fffaf0}
+.menu-view .line-total{color:#07524e;font-weight:800}
+.menu-view footer{color:rgba(255,250,240,.72)}
+.menu-view .dock{background:rgba(255,250,240,.97);border-color:rgba(227,185,92,.6)}
+.menu-view .dock .sum{color:#17302e}.menu-view .dock .sum small{color:#7b6f5c}
+.menu-view .dock-icon{background:#07524e;color:#fffaf0}
+.menu-view .dock button{background:#e3b95c;color:#17302e}
+.sheet,.detail-sheet{background:linear-gradient(180deg,#fffaf0,#f7ead2);color:#17302e}
+.sheet-head{background:#fffaf0;border-bottom:1px solid rgba(185,138,54,.3)}
+.sheet h3,.detail-sheet h3{color:#07524e}
+.sheet .close,.detail-sheet .close{background:#efe3c8;color:#17302e;border:0}
+.sheet .cart-row{border-bottom:1px solid rgba(185,138,54,.25);color:#17302e}
+.sheet .cart-row .line-price{color:#9a6b1e}
+.sheet .mini-qty{background:#07524e;color:#fffaf0}
+.sheet .mini-qty button{background:rgba(255,250,240,.16);color:#fffaf0}
+.sheet .remove{background:transparent;border-color:rgba(190,84,74,.4);color:#b04a3e}
+.sheet .field{background:#fff;border:1.5px solid rgba(7,82,78,.28);color:#17302e}
+.sheet .field::placeholder{color:#9a8c72}
+.sheet .field-label{color:#07524e}
+.fulfill button{background:transparent;border:1.5px solid rgba(7,82,78,.35);color:#07524e}
+.fulfill button.on{background:#07524e;color:#fffaf0}
+.sheet-foot{background:#fffaf0;border-top:1px solid rgba(185,138,54,.35);box-shadow:0 -12px 28px rgba(90,60,10,.14)}
+.sheet .total{color:#17302e}.sheet .total span:last-child{color:#9a6b1e}
+.sheet .note{color:#7b6f5c}
+.sheet-foot .clear-data{color:rgba(176,74,62,.8)}
+.location-btn{background:transparent;border:1.5px solid rgba(7,82,78,.35);color:#07524e}
+.detail-price{color:#9a6b1e}
+@media(max-width:420px){.menu-view .item{grid-template-columns:94px minmax(0,1fr);padding:12px}.menu-view .thumb{width:94px;height:94px}.menu-view .name{font-size:18.5px}}
+@media(max-width:360px){.menu-view .item{grid-template-columns:84px minmax(0,1fr);column-gap:11px}.menu-view .thumb{width:84px;height:84px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
