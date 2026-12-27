@@ -582,6 +582,18 @@ body.menu-seen .menu-view .item{animation:none}
 @media(max-width:340px){.line-total{display:inline}}
 /* Chips end spacer 2026-12-27: lets last chip reach true center in RTL */
 .menu-view .chips::after{content:"";flex:0 0 calc(50% - 44px)}
+/* Ahmed priority entrance 2026-12-27: one soft overlapping sequence, no felt delay */
+.home.intro .hanging-arch{animation:archPriorityIn .95s cubic-bezier(.16,1,.3,1) both;will-change:transform,opacity}
+@keyframes archPriorityIn{from{opacity:.92;transform:translate3d(0,-10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.home.intro .sub{--enter-y:6px;animation:homePriorityIn .82s cubic-bezier(.16,1,.3,1) .045s both}
+.home.intro .value{--enter-y:5px;animation:homePriorityIn .78s cubic-bezier(.16,1,.3,1) .09s both}
+.home.intro .menu-btn{--enter-y:4px;animation:homePriorityIn .76s cubic-bezier(.16,1,.3,1) .135s both}
+.home.intro .home-hours{--enter-y:4px;animation:homePriorityIn .72s cubic-bezier(.16,1,.3,1) .18s both}
+.home.intro .social{--enter-y:3px;animation:homePriorityIn .7s cubic-bezier(.16,1,.3,1) .215s both}
+.home.intro .home-address{--enter-y:3px;animation:homePriorityIn .7s cubic-bezier(.16,1,.3,1) .245s both}
+@keyframes homePriorityIn{from{opacity:0;transform:translate3d(0,var(--enter-y,4px),0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.home.intro .menu-btn:after{animation:menuBtnShine .75s ease .78s 1 both}
+@media(prefers-reduced-motion:reduce){.home.intro .hanging-arch,.home.intro .sub,.home.intro .value,.home.intro .menu-btn,.home.intro .home-hours,.home.intro .social,.home.intro .home-address,.home.intro .menu-btn:after{animation:none!important;opacity:1;transform:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
