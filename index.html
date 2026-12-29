@@ -2349,4 +2349,7 @@ body.menu-enter #menu .m-item,body.menu-enter #menu .m-sect,#menu .m-item,#menu 
 .m-head{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 </style><script>/* tab switch never replays entrance */
 (function(){var o=window.mSetCat;window.mSetCat=function(id){document.body.classList.remove('menu-enter');o(id)}})();
-</script></body></html>
+</script><style>/* Gentle sheet backdrop blur 2026-12-29 Ahmed: every window softly blurs what is behind it */
+.m-wrap.open,.jd-wrap.open,.sheet-wrap.open,.detail-wrap.open{background:rgba(6,40,38,.38)!important;-webkit-backdrop-filter:blur(6px) saturate(1.06)!important;backdrop-filter:blur(6px) saturate(1.06)!important}
+@media(prefers-reduced-transparency:reduce){.m-wrap.open,.jd-wrap.open,.sheet-wrap.open,.detail-wrap.open{background:rgba(6,40,38,.55)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+</style></body></html>
